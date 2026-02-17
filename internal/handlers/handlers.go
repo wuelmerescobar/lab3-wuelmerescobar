@@ -32,8 +32,9 @@ type Lab3Message struct {
 func GetDataJSON(w http.ResponseWriter, r *http.Request) {
 	data := map[string]any{
 		"lab":     3,
-		"message": "Showing data as JSON",
-		"status":  "ok",
+		"project": "Library Management System",
+		"Genre":   "Thriller",
+		"Book":    "The Great Gatsby",
 	}
 	_ = utils.WriteJSON(w, http.StatusOK, data)
 }

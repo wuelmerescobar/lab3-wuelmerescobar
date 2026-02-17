@@ -5,11 +5,16 @@ import (
 	"net/http"
 )
 
-// WriteJSON writes any Go value as JSON with a status code.
+// WriteJSON writes any Go value as JSON
 func WriteJSON(w http.ResponseWriter, status int, data any) error {
+	jsResponse, err := json.MarshalIndent(data, "", "\t")
+	if err != nil {
+		return err
+	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	return json.NewEncoder(w).Encode(data)
+	_, err = w.Write(jsResponse)
+	return err
 }
 
 // ReadJSON reads JSON from request body into dst (pointer to struct/map).
